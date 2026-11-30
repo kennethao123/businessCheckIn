@@ -5,7 +5,9 @@ const express = require("express");
 const app = express();
 const { test, expect, describe, afterEach, after } = require('node:test');
 const assert = require('node:assert');
+console.log(process.env.JWT_SECRET_KEY);
 const { prisma } = require('../lib/prisma.js')
+
 
 app.use(express.urlencoded({ extended: false}));
 app.use('/api/queue', queueRouter);
