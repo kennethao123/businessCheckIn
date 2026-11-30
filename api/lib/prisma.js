@@ -1,3 +1,4 @@
+import dotenv from 'dotenv';
 import { PrismaClient } from "../generated/prisma/client.js";
 import { PrismaNeon } from "@prisma/adapter-neon";
 
