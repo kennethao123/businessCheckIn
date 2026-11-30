@@ -1,17 +1,20 @@
-const queueRouter = require('../routes/queueRouter.js')
-const userRouter = require('../routes/userRouter.js')
+require("dotenv").config()
+// const queueRouter = require('../routes/queueRouter.js')
+// const userRouter = require('../routes/userRouter.js')
+const createApp = require('../app.js')
 const request = require("supertest");
 const express = require("express");
-const app = express();
-const { test, expect, describe, afterEach, after } = require('node:test');
+const app = createApp(process.env);
+const { test, expect, describe, afterEach, after, beforeEach } = require('node:test');
 const assert = require('node:assert');
-const { prisma } = require('../lib/prisma.js')
-
-app.use(express.urlencoded({ extended: false}));
-app.use('/api/queue', queueRouter);
-app.use('/api/user', userRouter);
+// const { prisma } = require('../lib/prisma.js')
+const prisma = app.locals.prisma;
 
 afterEach( async () => {
+    const response = await prisma.queue.deleteMany()
+})
+
+beforeEach( async () => {
     const response = await prisma.queue.deleteMany()
 })
 

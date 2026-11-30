@@ -2,8 +2,7 @@ const passport = require('passport');
 const { getPrisma } = require('../lib/prisma.js');
 const { Strategy : JwtStrategy, ExtractJwt } = require('passport-jwt');
 
-function configurePassport(secret) {
-    const prisma = req.prisma;
+function configurePassport(prisma, secret) {
     passport.use(
         new JwtStrategy({
                 jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
