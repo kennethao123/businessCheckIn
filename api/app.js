@@ -8,6 +8,7 @@ const { createPrisma } = require('./lib/prisma.js')
 
 const passport = require('passport');
 const configurePassport = require('./config/passport.js')
+const appointmentRouter = require("./routes/appointmentRouter");
 
 function createApp(env) {
     const app = express();
@@ -51,6 +52,7 @@ function createApp(env) {
     // });
     app.use('/api/user', userRouter);
     app.use('/api/queue', queueRouter);
+    app.use('/api/appointment', appointmentRouter);
     return app;
 }
 

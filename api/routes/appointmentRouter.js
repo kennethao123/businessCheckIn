@@ -3,6 +3,6 @@ const appointmentRouter = express.Router();
 const appointmentController = require("../controllers/appointmentController.js");
 
 
-appointmentRouter.
+appointmentRouter.get('/getAllAppointments', appointmentController.allAppointmentsGet)
 
 module.exports = appointmentRouter;

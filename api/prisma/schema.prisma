@@ -24,3 +24,11 @@ model Queue {
   phoneNumber String? @unique
   createdAt DateTime @default(now())
 }
+
+model Appointment {
+    id  Int @id @default(autoincrement())
+    name String
+    phoneNumber String
+    createdAt DateTime @default(now())
+    appointmentTime DateTime
+}

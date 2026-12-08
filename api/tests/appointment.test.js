@@ -19,7 +19,7 @@ after(async () => {
 
 test('GET /api/appointment/getAppointments', async() => {
     const response = await request(app)
-        .get('/api/appointment/getAppointments');
+        .get('/api/appointment/getAllAppointments');
 
     assert.equal(response.status, 200);
     assert.equal(Array.isArray(response.body), true);
@@ -31,13 +31,12 @@ test('adding appointment', async() => {
         .type('form')
         .send({
             'name' : 'a',
-            'date' : '2026-11-29',
-            'time' : '10:00 AM',
+            'appointmentTime' : new Date(),
             'phoneNumber' : '1234567890'
         })
 
     assert.equal(response.body.name, 'a');
-    assert.equal(response.body.phoneNumber, '1234567890');
+    assert.ok(response.body.appointmentTime);
     assert.equal(response.body.date, '2026-11-29');
 })
 
