@@ -12,6 +12,11 @@ afterEach(async () => {
     await prisma.appointment.deleteMany();
 })
 
+after(async () => {
+    await prisma.$disconnect();
+    console.log('prisma disconnected');
+})
+
 test('GET /api/appointment/getAppointments', async() => {
     const response = await request(app)
         .get('/api/appointment/getAppointments');
