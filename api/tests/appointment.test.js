@@ -31,13 +31,12 @@ test('adding appointment', async() => {
         .type('form')
         .send({
             'name' : 'a',
-            'appointmentTime' : new Date(),
+            'appointmentTime' : new Date().toISOString(),
             'phoneNumber' : '1234567890'
         })
 
     assert.equal(response.body.name, 'a');
-    assert.ok(response.body.appointmentTime);
-    assert.equal(response.body.date, '2026-11-29');
+    assert.ok(new Date(response.body.appointmentTime).getTime());
 })
 
 test('deleting appointment', async() => {

@@ -15,12 +15,17 @@ const allAppointmentsGet = async (req, res) => {
 const addAppointmentPost = async (req, res) => {
     try {
         const prisma = req.prisma;
+        console.log('BODY:', req.body);
+        console.log('appointmentTime:', req.body.appointmentTime);
+        console.log('TYPE:', typeof req.body.appointmentTime);
         const response = await prisma.appointment.create({
             data: {
-
+                name : req.body.name,
+                appointmentTime : new Date(req.body.appointmentTime),
+                phoneNumber : req.body.phoneNumber,
             }
         })
-
+        res.json(response);
     } catch (error) {
         console.log('add appointment error:', error);
         res.status(500).json({error: error.message});
@@ -29,5 +34,5 @@ const addAppointmentPost = async (req, res) => {
 
 module.exports = {
     allAppointmentsGet,
-
+    addAppointmentPost,
 };
