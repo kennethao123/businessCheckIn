@@ -45,8 +45,7 @@ test('deleting appointment', async() => {
         .type('form')
         .send({
             'name' : 'a',
-            'date' : '2026-11-29',
-            'time' : '10:00 AM',
+            'appointmentTime' : new Date().toISOString(),
             'phoneNumber' : '1234567890'
         })
 
@@ -59,7 +58,7 @@ test('deleting appointment', async() => {
         .delete(`/api/appointment/deleteAppointment/${response.body.id}`)
         .set('Authorization', `Bearer ${login.body.token}`)
 
-    const appointment = await prisma.queue.findUnique({
+    const appointment = await prisma.appointment.findUnique({
         where: {
             id: Number(response.body.id)
         }

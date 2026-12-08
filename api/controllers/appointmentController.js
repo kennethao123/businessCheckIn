@@ -15,6 +15,7 @@ const allAppointmentsGet = async (req, res) => {
 const addAppointmentPost = async (req, res) => {
     try {
         const prisma = req.prisma;
+        console.log('addAppointmentPost');
         console.log('BODY:', req.body);
         console.log('appointmentTime:', req.body.appointmentTime);
         console.log('TYPE:', typeof req.body.appointmentTime);
@@ -32,7 +33,19 @@ const addAppointmentPost = async (req, res) => {
     }
 }
 
+const appointmentDelete = async (req, res) => {
+    const prisma = req.prisma;
+    const response = await prisma.appointment.delete({
+        where: {
+            id: Number(req.params.id),
+        }
+    })
+
+    res.json(response);
+}
+
 module.exports = {
     allAppointmentsGet,
     addAppointmentPost,
+    appointmentDelete,
 };
