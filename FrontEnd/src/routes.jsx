@@ -10,6 +10,7 @@ import Login from './components/Login.jsx'
 import Queue from './components/Queue.jsx'
 import Appointment from "./components/Appointment.jsx";
 import AppointmentConfirmation from "./components/AppointmentConfirmation.jsx";
+import EditAppointments from './components/EditAppointments.jsx'
 
 const routes = [
     {

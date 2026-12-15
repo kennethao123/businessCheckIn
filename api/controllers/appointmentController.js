@@ -15,10 +15,6 @@ const allAppointmentsGet = async (req, res) => {
 const addAppointmentPost = async (req, res) => {
     try {
         const prisma = req.prisma;
-        console.log('addAppointmentPost');
-        console.log('BODY:', req.body);
-        console.log('appointmentTime:', req.body.appointmentTime);
-        console.log('TYPE:', typeof req.body.appointmentTime);
         const response = await prisma.appointment.create({
             data: {
                 name : req.body.name,
