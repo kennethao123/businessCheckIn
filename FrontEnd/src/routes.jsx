@@ -8,6 +8,8 @@ import Gallery from './components/Gallery.jsx'
 import Checkin from './components/Checkin.jsx'
 import Login from './components/Login.jsx'
 import Queue from './components/Queue.jsx'
+import Appointment from "./components/Appointment.jsx";
+import AppointmentConfirmation from "./components/AppointmentConfirmation.jsx";
 
 const routes = [
     {
@@ -42,6 +44,14 @@ const routes = [
             {
                 path: '/queue',
                 element: <Queue/>
+            },
+            {
+                path: '/appointment',
+                element: <Appointment/>
+            },
+            {
+                path: '/appointment/confirm',
+                element: <AppointmentConfirmation/>
             }
         ]
     }

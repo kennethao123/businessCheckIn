@@ -1,4 +1,6 @@
 import styles from './Checkin.module.css'
+import formStyles from './Form.module.css'
+
 import { Link } from 'react-router-dom'
 import { useContext, useEffect, useState } from 'react';
 import { AppContext } from '../App.jsx'
@@ -36,7 +38,7 @@ const Checkin = () => {
     return (
         <div id={styles.Checkin}>
             <h1>Check In</h1>
-            <form onSubmit={handleSubmit} className={styles.checkInForm}>
+            <form onSubmit={handleSubmit} className={formStyles.form}>
                 <label htmlFor="name">Name:<input type="text" name="name"/></label>
                 <label htmlFor="phoneNumber">Phone Number:<input type="text" name="phoneNumber"/></label>
 

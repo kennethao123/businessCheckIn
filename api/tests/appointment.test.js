@@ -45,8 +45,8 @@ test('deleting appointment', async() => {
         .type('form')
         .send({
             'name' : 'a',
-            'appointmentTime' : new Date().toISOString(),
-            'phoneNumber' : '1234567890'
+            'appointmentDate' : '2026-12-09',
+            'appointmentTime' : '10:00 AM'
         })
 
     const login = await request(app)
