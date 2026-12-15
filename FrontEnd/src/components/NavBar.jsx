@@ -34,7 +34,11 @@ const NavBar = () => {
                         <li><Link to='/checkin'>Check In</Link></li>
                         <li><Link to='/appointment'>Appointment</Link></li>
                         {user && (
-                            <li><Link to='/' onClick={logout}>Logout</Link></li>
+                            <>
+                                <li><Link to='/editAppointments'>Edit Appointments</Link></li>
+                                <li><Link to='/' onClick={logout}>Logout</Link></li>
+                            </>
+
                         )}
                     </ul>
                 </nav>

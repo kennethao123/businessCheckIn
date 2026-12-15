@@ -52,6 +52,10 @@ const routes = [
             {
                 path: '/appointment/confirm',
                 element: <AppointmentConfirmation/>
+            },
+            {
+                path: '/editAppointments',
+                element: <EditAppointments/>
             }
         ]
     }

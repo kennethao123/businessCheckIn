@@ -22,7 +22,8 @@ const addAppointmentPost = async (req, res) => {
         const response = await prisma.appointment.create({
             data: {
                 name : req.body.name,
-                appointmentTime : new Date(req.body.appointmentTime),
+                appointmentTime : req.body.appointmentTime,
+                appointmentDate: req.body.appointmentDate,
                 phoneNumber : req.body.phoneNumber,
             }
         })

@@ -22,11 +22,15 @@ const timeSlots = [
 ]
 
 
+
 const Appointment = () => {
     const navigate = useNavigate();
     const [bookedAppointments, setBookedAppointments] = useState([])
     const [selectedDate, setSelectedDate] = useState("")
-    const today = new Date();
+    const [ availableTimes, setAvailableTimes ] = useState( [])
+    const [ selectedTime, setSelectedTime ] = useState( "")
+
+        const today = new Date();
 
     //set max date to today + 60 days
     const maxDate = new Date();
@@ -45,12 +49,18 @@ const Appointment = () => {
     //changes available time based on date chosen
     const handleDateChange = (e) => {
         setSelectedDate(e.target.value);
+        const currDate = e.target.value;
 
-        const availableTimes = timeSlots.filter(time =>
-            !bookedAppointments.some(
-                appointment => appointment.appointmentDate === selectedDate &&
-                    appointment.appointmentTime === time
-            ))
+        //filters time slots to include times that are not already booked
+        const openTimes = timeSlots.filter(time => {
+            const isBooked = bookedAppointments.some(appointment => {
+                return appointment.appointmentDate === currDate && appointment.appointmentTime === time}
+            );
+        return !isBooked;
+        })
+
+        setAvailableTimes(openTimes);
+
     }
 
 
@@ -61,16 +71,18 @@ const Appointment = () => {
         const appointmentInfo = {
             "name" : formData.get("name"),
             "phoneNumber" : formData.get("phoneNumber"),
-            "date" : formData.get("date"),
-            "time" : formData.get("time"),
+            "appointmentDate" : formData.get("date"),
+            "appointmentTime" : formData.get("appointmentTime"),
         }
-        const response = await fetch(`${url}/api/appointments`, {
+        const response = await fetch(`${url}/api/appointment/setAppointment`, {
             method: 'POST',
             headers: {
                 "Content-Type": "application/json",
             },
             body: JSON.stringify(appointmentInfo),
         })
+
+        console.log(JSON.stringify(appointmentInfo));
 
         const data = await response.json();
         console.log(data);
@@ -84,7 +96,7 @@ const Appointment = () => {
     return (
         <div id={styles.Appointment}>
             <h1>Schedule Appointment</h1>
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} className={formStyles.form}>
                 <label htmlFor="name">Name:<input type="text" name='name'/></label>
                 <label htmlFor="phoneNumber">Phone Number:<input type="text" name='phoneNumber'/></label>
                 <label htmlFor="date">Date:<input type="date"
@@ -92,7 +104,15 @@ const Appointment = () => {
                                                   min={today.toISOString().split('T')[0]}
                                                   max={maxDate.toISOString().split('T')[0]}
                                                   onChange={handleDateChange} required/></label>
-                <label htmlFor="time">Time:<input type="time" name='time' required/></label>
+                {selectedDate && <h1>Available Times:</h1>}
+                    <div className={styles.timeDiv}>
+                        {availableTimes.map((time) =>
+                            <label key={time} className={styles.radioInput}><input type="radio" value={time} checked={selectedTime === time} name='appointmentTime'
+                        onChange={() => setSelectedTime(time)}/>
+                                {time}</label>)
+                        }
+                    </div>
+
 
                 <button>Submit</button>
             </form>
