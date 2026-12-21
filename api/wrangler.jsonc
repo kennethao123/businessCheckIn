@@ -2,5 +2,6 @@
   "name": "businesscheckinapi",
   "main": "worker.js",
   "compatibility_date": "2026-11-23",
-  "compatibility_flags": ["nodejs_compat"]
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {}
 }

@@ -13,14 +13,19 @@ const checkInPost = async (req, res) => {
 }
 
 const checkInDelete = async (req, res) => {
-    const prisma = req.prisma;
-    const response = await prisma.queue.delete({
-        where : {
-            id: Number(req.params.id),
-        }
-    });
+    try {
+        const prisma = req.prisma;
+        const response = await prisma.queue.delete({
+            where : {
+                id: Number(req.params.id),
+            }
+        });
 
-    res.json(response);
+        res.json(response);
+    } catch (error) {
+        console.error(error);
+    }
+
 }
 
 const allQueueGet = async (req, res) => {
