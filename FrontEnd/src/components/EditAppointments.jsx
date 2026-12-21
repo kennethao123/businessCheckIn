@@ -1,4 +1,5 @@
 import styles from './EditAppointments.module.css'
+import cardStyles from './Card.module.css'
 import { useEffect, useState } from "react";
 const url = import.meta.env.VITE_API_URL;
 
@@ -56,7 +57,7 @@ const EditAppointments = () => {
             <h1>Edit Appointments</h1>
             <div className={styles.container}>
                 {appointments.map((appointment) => (
-                    <div key={appointment.id} className={styles.appointmentCard}>
+                    <div key={appointment.id} className={cardStyles.card}>
                         <p>Name: {appointment.name}</p>
                         <p>Phone Number: {appointment.phoneNumber}</p>
                         <p>Appointment Date: {appointment.appointmentDate}</p>
