@@ -12,5 +12,8 @@ export default defineConfig({
 		compatibilityFlags: [
 			"global_fetch_strictly_public"
 		],
+		assets: {
+			notFoundHandling: "single-page-application"
+		}
 	},
 });
