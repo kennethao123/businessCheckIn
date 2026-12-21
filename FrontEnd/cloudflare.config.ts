@@ -9,5 +9,8 @@ export default defineConfig({
 	worker: {
 		name: "businesscheckin",
 		compatibilityDate: "2026-12-20",
+		compatibilityFlags: [
+			"global_fetch_strictly_public"
+		],
 	},
 });
