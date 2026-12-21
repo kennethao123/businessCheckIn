@@ -31,19 +31,21 @@ const Queue = () => {
             setQueue(prevQueue =>
                 prevQueue.filter(checkin => checkin.id !== id));
         }
+        getQueue();
+    }
+
+    const getQueue = async () => {
+        const response = await fetch(`${url}/api/queue/getQueue`, {
+            headers: {
+                "Content-Type": "application/json"
+            }
+        });
+        const data = await response.json();
+        setQueue(data);
     }
 
     //gets all in queue when loading page
     useEffect( () => {
-        const getQueue = async () => {
-            const response = await fetch(`${url}/api/queue/getQueue`, {
-                headers: {
-                    "Content-Type": "application/json"
-                }
-            });
-            const data = await response.json();
-            setQueue(data);
-        }
         getQueue();
 
     }, [])
