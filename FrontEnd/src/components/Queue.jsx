@@ -18,8 +18,8 @@ const Queue = () => {
     }
 
     //logged in user removes someone from queue
-    const removeClick = (id) => {
-        const response = fetch(`${url}/api/queue/deleteCheckin/${id}`, {
+    const removeClick = async (id) => {
+        const response = await fetch(`${url}/api/queue/deleteCheckin/${id}`, {
             method: 'DELETE',
             headers: {
                 'Content-Type': 'application/json',
