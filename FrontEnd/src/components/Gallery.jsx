@@ -10,7 +10,7 @@ import cake3 from '../assets/cake3.jpg'
 
 const Gallery = () => {
     return (
-        <div id="projects">
+        <div id={styles.projects}>
             <div className={styles.container}>
                 <h1>Gallery</h1>
                 <div className={styles.cardContainer}>

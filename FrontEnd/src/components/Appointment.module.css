@@ -26,3 +26,8 @@
         background-color: lightblue;
     }
 }
+
+#Appointment {
+    flex: 1;
+    background-color: palegoldenrod;
+}

@@ -1,8 +1,14 @@
+#home {
+    flex: 1;
+    background-color: lightgoldenrodyellow;
+}
+
 .container {
     display: flex;
     justify-content: center;
     align-items: center;
     padding-top: 10rem;
+    flex: 1;
 }
 
 .content {
@@ -11,4 +17,9 @@
     justify-content: center;
     align-items: center;
     max-width: 50rem;
+
+    .image {
+        max-width: 30rem;
+        border-radius: 10px;
+    }
 }

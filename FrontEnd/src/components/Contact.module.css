@@ -1,9 +1,15 @@
+#contact {
+    background-color: lightsteelblue;
+    flex: 1;
+}
+
 .cardDiv {
     display: flex;
     justify-content: center;
     gap: 3rem;
     margin-top: 3rem;
     flex-wrap: wrap;
+
 
     button {
         background: none;

@@ -12,7 +12,7 @@ const Contact = () => {
     }
 
     return (
-        <div id="contact">
+        <div id={styles.contact}>
             <div className={styles.container}>
                 <h1>Contact</h1>
                 <hr/>
